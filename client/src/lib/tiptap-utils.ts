@@ -6,7 +6,7 @@ import {
   Selection,
   TextSelection,
 } from "@tiptap/pm/state"
-import type { Editor, NodeWithPos } from "@tiptap/react"
+import type { Editor, NodeWithPos } from "@tiptap/core"
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
 

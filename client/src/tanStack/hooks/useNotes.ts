@@ -59,7 +59,7 @@ export function useSaveNote() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  return useMutation<INote, Error, { content: any; title: string }, ISaveNote>({
+  return useMutation<INote, Error, { content: string; title: string }, ISaveNote>({
     mutationFn: (payload) => saveNote(payload),
 
     onMutate: async (payload) => {
@@ -68,7 +68,20 @@ export function useSaveNote() {
       });
 
       const prevNotes = qc.getQueryData<INote[]>(CACHE_KEY_NOTES) ?? [];
-      const content = payload.content;
+      let content: INote["content"];
+
+      try {
+        const parsedContent = JSON.parse(payload.content);
+        content = Array.isArray(parsedContent) ? parsedContent : [parsedContent];
+      } catch {
+        content = [
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: payload.content }],
+          },
+        ];
+      }
+
       const title = payload.title;
 
       const optimisticNote: INote = {
@@ -115,7 +128,7 @@ export function useSaveNote() {
 export function useUpdateNote(noteId: string) {
   const qc = useQueryClient();
 
-  return useMutation<INote, Error, { content: any; title: string }, ISaveNote>({
+  return useMutation<INote, Error, { content: string; title: string }, ISaveNote>({
     mutationFn: (payload) => updateNote({ noteId, payload }),
 
     onSuccess: (updatedNote) => {

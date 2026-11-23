@@ -16,6 +16,7 @@ import { IClassroom } from "@/types/type";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { notifyError } from "@/utils/notifyError";
+import { purchaseCourse } from "@/lib/razorpay";
 
 const JoinSector = () => {
     const [status, setStatus] = useState<"decrypting" | "ready" | "syncing" | "complete">("decrypting");
@@ -40,10 +41,14 @@ const JoinSector = () => {
     const handleSync = async () => {
         try {
             setStatus("syncing");
-            const { data } = await API.get(`/classrooms/${classroomId}/join/${inviteCode}`);
+            if (classroom?.isPaid) {
+                if (!await purchaseCourse(classroom._id)) { setStatus("ready"); return; }
+            } else {
+                await API.get(`/classrooms/${classroomId}/join/${inviteCode}`);
+            }
 
             setStatus("complete");
-            toast.success(data.message);
+            toast.success("You are enrolled in the course");
 
             setTimeout(() => {
                 navigate("/home");
@@ -162,7 +167,7 @@ const JoinSector = () => {
                                             {status === "syncing" ? (
                                                 <>SYNCHRONIZING... <Zap size={14} className="animate-spin-slow" /></>
                                             ) : (
-                                                <>Initialize Sector Link <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" /></>
+                                                <>{classroom?.isPaid ? `Buy course · ₹${classroom.price?.toLocaleString("en-IN")}` : "Join classroom"} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" /></>
                                             )}
                                         </div>
                                     </button>

@@ -7,9 +7,10 @@ interface Props {
     setIsDialogOpen: Dispatch<SetStateAction<boolean>>
     selectedCourse: IClassroom | null
     onConfirm: () => Promise<void>
+    isPurchasing: boolean
 }
 
-const EnrollSector = ({ setIsDialogOpen, selectedCourse, onConfirm }: Props) => {
+const EnrollSector = ({ setIsDialogOpen, selectedCourse, onConfirm, isPurchasing }: Props) => {
     return (
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
             <motion.div
@@ -39,18 +40,20 @@ const EnrollSector = ({ setIsDialogOpen, selectedCourse, onConfirm }: Props) => 
                     </div>
 
                     <div className="space-y-3">
-                        <h3 className="text-2xl font-bold tracking-tight text-primary">Initiate Sync?</h3>
+                        <h3 className="text-2xl font-bold tracking-tight text-primary">{selectedCourse?.isPaid ? "Purchase course" : "Enroll in course"}</h3>
                         <p className="text-sm text-white/40 leading-relaxed">
-                            Establish link with <span className="text-primary font-bold uppercase tracking-widest">{selectedCourse?.title}</span>? This will grant full database permissions.
+                            {selectedCourse?.title}
+                            {selectedCourse?.isPaid ? ` — ₹${selectedCourse.price?.toLocaleString("en-IN")} · One-time payment via Razorpay` : " — Free enrollment"}
                         </p>
                     </div>
 
                     <div className="flex flex-col gap-3 pt-4">
                         <button
                             onClick={onConfirm}
+                            disabled={isPurchasing}
                             className="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 hover:opacity-90 transition-opacity uppercase tracking-[0.2em] text-[10px] shadow-[0_0_30px_rgba(59,130,246,0.3)]"
                         >
-                            <CheckCircle2 size={16} /> Confirm Access
+                            <CheckCircle2 size={16} /> {isPurchasing ? "Please wait…" : selectedCourse?.isPaid ? "Continue to payment" : "Confirm enrollment"}
                         </button>
                         <button
                             onClick={() => setIsDialogOpen(false)}

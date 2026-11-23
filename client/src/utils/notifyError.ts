@@ -1,7 +1,11 @@
 import { toast } from "sonner";
 
-export function notifyError(error: any) {
+export function notifyError(error: unknown) {
   const errMsg =
-    error?.response?.data?.message || error?.message || "Something went wrong";
+    (typeof error === "object" && error !== null && "response" in error
+      ? (error.response as { data?: { message?: string } })?.data?.message
+      : undefined) ||
+    (error instanceof Error ? error.message : undefined) ||
+    "Something went wrong";
   toast.error(errMsg);
 }

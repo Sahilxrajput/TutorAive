@@ -10,10 +10,10 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import type { ComponentType } from "react"
+import type { LucideIcon } from "lucide-react"
 
 export interface AlertConfirmDialogProps {
-    Icon: ComponentType<any>
+    Icon: LucideIcon
     iconColor?: string
     title?: string
     description?: string

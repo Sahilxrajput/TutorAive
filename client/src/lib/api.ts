@@ -82,7 +82,10 @@ API.interceptors.response.use(
         pendingRequests = [];
 
         // Flag the error as silent so global toast handlers know to ignore it
-        return Promise.reject({ ...err, isSilent: true });
+        return Promise.reject({
+          ...(typeof err === "object" && err !== null ? err : { cause: err }),
+          isSilent: true,
+        });
       } finally {
         isRefreshing = false;
       }

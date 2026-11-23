@@ -99,8 +99,8 @@ const LiveStudentPage = () => {
 
             await createRecvTransport();
 
-        } catch (error: any) {
-            if (error.name === 'UnsupportedError')
+        } catch (error: unknown) {
+            if (error instanceof Error && error.name === 'UnsupportedError')
                 toast.error("browser not supported");
         }
     };

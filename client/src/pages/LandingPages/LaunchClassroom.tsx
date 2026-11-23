@@ -1,6 +1,6 @@
 
 import { useState, useRef, MouseEvent, ChangeEvent, FormEvent } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     BookOpen,
     Image as ImageIcon,
@@ -12,6 +12,7 @@ import {
     Info,
     Tag,
     Hash,
+    Globe,
     Layers
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -39,7 +40,7 @@ const LaunchClassroom = () => {
 
 
     const selectFile = () => fileInputRef.current?.click();
-    
+
     const removeThumbnail = (e: MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
         setFormData(prev => ({ ...prev, thumbnail: null, thumbnailPreview: null }));
@@ -78,6 +79,9 @@ const LaunchClassroom = () => {
             payload.append("title", formData.title);
             payload.append("description", formData.description);
             payload.append("tags", formData.tags);
+            payload.append("isPaid", String(formData.isPaid));
+            payload.append("price", formData.isPaid ? formData.price : "0");
+            payload.append("currency", "INR");
             if (formData.thumbnail) payload.append("thumbnail", formData.thumbnail);
 
             const { data } = await API.post("/classrooms", payload, {
@@ -250,7 +254,7 @@ const LaunchClassroom = () => {
                         </div>
 
                         {/* Monetization Engine */}
-                        {/* <div className="bg-muted/30 rounded-[3.5rem] p-10 md:p-14 border border-border/40 shadow-2xl shadow-black/5">
+                        <div className="bg-muted/30 rounded-[3.5rem] p-10 md:p-14 border border-border/40 shadow-2xl shadow-black/5">
                             <div className="flex items-center justify-between mb-10">
                                 <div className="flex items-center gap-6">
                                     <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center shadow-lg border border-primary/5">
@@ -285,7 +289,7 @@ const LaunchClassroom = () => {
                                                 <input
                                                     type="number"
                                                     name="price"
-                                                    required={formData.isPaid}
+                                                    required={formData.isPaid} min="1" step="0.01"
                                                     placeholder="0.00"
                                                     value={formData.price}
                                                     onChange={handleInputChange}
@@ -304,7 +308,7 @@ const LaunchClassroom = () => {
                                                     className="w-full pl-16 pr-8 py-6 rounded-3xl border border-border bg-card focus:ring-8 focus:ring-primary/5 transition-all outline-none font-bold text-sm appearance-none cursor-pointer shadow-xl"
                                                 >
                                                     <option value="INR">INDIA (INR)</option>
-                                                    <option value="USD">GLOBAL (USD)</option>
+
                                                 </select>
                                                 <ChevronRight className="absolute right-7 top-1/2 -translate-y-1/2 w-5 h-5 rotate-90 text-muted-foreground/30 pointer-events-none" />
                                             </div>
@@ -312,7 +316,7 @@ const LaunchClassroom = () => {
                                     </motion.div>
                                 )}
                             </AnimatePresence>
-                        </div> */}
+                        </div>
 
                         {/* Provision Trigger */}
                         <div className="pt-10 space-y-8">

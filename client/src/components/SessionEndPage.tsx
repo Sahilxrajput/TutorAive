@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { SummaryResult, QuizResult, QuizQuestion } from "../types/ai.types";
+import type { SummaryResult, QuizResult, QuizQuestion } from "../types/ai.types";
 
 interface SessionEndPageProps {
   sessionId: string;
@@ -39,7 +39,7 @@ const SessionEndPage: React.FC<SessionEndPageProps> = ({
         if (!res.ok) throw new Error("Failed to generate summary");
         const data: SummaryResult = await res.json();
         setSummary(data);
-      } catch (err) {
+      } catch {
         setError("Could not generate summary. The transcript may be too short.");
       } finally {
         setLoadingSummary(false);
@@ -62,7 +62,7 @@ const SessionEndPage: React.FC<SessionEndPageProps> = ({
       if (!res.ok) throw new Error("Failed to generate quiz");
       const data: QuizResult = await res.json();
       setQuiz(data);
-    } catch (err) {
+    } catch {
       setError("Could not generate quiz.");
     } finally {
       setLoadingQuiz(false);

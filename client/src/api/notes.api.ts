@@ -16,7 +16,7 @@ export const fetchNote = async (id: string) => {
   return data.data;
 };
 
-export async function saveNote(newNote: {content:any, title:string}) {
+export async function saveNote(newNote: { content: string; title: string }) {
   const { data } = await API.post("/notes", newNote);
   console.log("data :", data);
   toast.success(data.message);
@@ -28,7 +28,7 @@ export const updateNote = async ({
   payload,
 }: {
   noteId: string;
-  payload: { content: any; title: string };
+  payload: { content: string; title: string };
 }) => {
   const { data } = await API.put(`/notes/${noteId}`, payload);
   toast.success(data.message);
@@ -37,13 +37,13 @@ export const updateNote = async ({
 
 export const clearTrash = async () => {
   const { data } = await API.delete("/notes/clear-trash");
-  console.log("data",data)
+  console.log("data", data);
   toast.success(data.message);
 };
 
 export const changeAccess = async (id: string) => {
   const { data } = await API.patch<{ data: INote; message: string }>(
-    `/notes/${id}/toggle-access`
+    `/notes/${id}/toggle-access`,
   );
   toast.success(data.message);
   return data.data;
@@ -67,7 +67,7 @@ export const removeCollaborator = async ({
   userId,
 }: IRemoveCollaborator) => {
   const { data } = await API.delete(
-    `/notes/${noteId}/collaborators?userEmail=${userId}`
+    `/notes/${noteId}/collaborators?userEmail=${userId}`,
   );
   toast.success(data.message);
   return data.data;
@@ -81,7 +81,7 @@ export const toggleArchive = async (id: string) => {
 
 export const toggleTrash = async (id: string) => {
   const { data } = await API.patch<{ data: INote; message: string }>(
-    `/notes/${id}/toggle-trash`
+    `/notes/${id}/toggle-trash`,
   );
   toast.success(data.message);
   return data.data;
@@ -89,7 +89,7 @@ export const toggleTrash = async (id: string) => {
 
 export const togglePin = async (id: string) => {
   const { data } = await API.patch<{ data: INote; message: string }>(
-    `/notes/${id}/toggle-pin`
+    `/notes/${id}/toggle-pin`,
   );
   toast.success(data.message);
   return data.data;
@@ -97,7 +97,7 @@ export const togglePin = async (id: string) => {
 
 export const deleteNote = async (id: string) => {
   const { data } = await API.delete<{ data: INote; message: string }>(
-    `/notes/${id}`
+    `/notes/${id}`,
   );
   toast.success(data.message);
   return data.data;

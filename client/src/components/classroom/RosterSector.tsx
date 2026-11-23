@@ -30,6 +30,11 @@ interface FrontierBadge {
     variant: "default" | "secondary" | "success" | "warning"
 }
 
+type RosterStudent = IUser & {
+    year?: string | number;
+    status?: "Active" | "On Leave" | "Inactive";
+};
+
 const FrontierBadge = ({ children, variant = 'default' }: FrontierBadge) => {
     const variants = {
         default: "bg-primary/10 text-primary border-primary/20 shadow-[0_0_10px_rgba(var(--primary-rgb),0.05)]",
@@ -49,7 +54,7 @@ const FrontierBadge = ({ children, variant = 'default' }: FrontierBadge) => {
 
 const RosterSector = () => {
     const [searchTerm, setSearchTerm] = useState("");
-    const [students, setStudents] = useState<IUser[]>([]);
+    const [students, setStudents] = useState<RosterStudent[]>([]);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [totalStudents, setTotalStudents] = useState(0);
@@ -78,7 +83,7 @@ const RosterSector = () => {
         fetchStudents();
     }, [classroomId, page]);
 
-    const getStatusVariant = (status: "Active" | "On Leave" | "Inactive") => {
+    const getStatusVariant = (status?: RosterStudent["status"]) => {
         switch (status) {
             case 'Active': return 'success';
             case 'On Leave': return 'warning';
@@ -216,8 +221,8 @@ const RosterSector = () => {
                                                 </td>
                                                 <td className="px-8 py-6">
                                                     <div className="flex flex-col">
-                                                        <span className="text-[10px] font-bold font-oswald uppercase tracking-widest text-foreground">{student?.sector}</span>
-                                                        <span className="text-[9px] text-muted-foreground uppercase tracking-tighter mt-1 font-inter">{student?.major}</span>
+                                                        <span className="text-[10px] font-bold font-oswald uppercase tracking-widest text-foreground">{(student as IUser & { sector?: string }).sector ?? "Unassigned"}</span>
+                                                        <span className="text-[9px] text-muted-foreground uppercase tracking-tighter mt-1 font-inter">{(student as IUser & { major?: string }).major ?? "—"}</span>
                                                     </div>
                                                 </td>
                                                 <td className="px-8 py-6">

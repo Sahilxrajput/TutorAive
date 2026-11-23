@@ -18,6 +18,7 @@ import LunchButton from "@/components/classroom/LunchButton";
 import { notifyError } from "@/utils/notifyError";
 import { Skeleton } from "@/components/ui/skeleton";
 import EnrollSector from "@/components/classroom/EnrollSector";
+import { purchaseCourse } from "@/lib/razorpay";
 
 
 const BrowseClassroom = () => {
@@ -32,6 +33,8 @@ const BrowseClassroom = () => {
 
     const [selectedCourse, setSelectedCourse] = useState<IClassroom | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isPurchasing, setIsPurchasing] = useState(false);
+    const purchaseLock = useRef(false);
     const [courses, setCourses] = useState<IClassroom[]>([]);
 
     useEffect(() => {
@@ -88,6 +91,7 @@ const BrowseClassroom = () => {
         [filteredResults, enrolledIds]);
 
     const handleActionClick = (course: IClassroom) => {
+        if (purchaseLock.current) return;
         if (enrolledIds.includes(course._id)) {
             navigate(`/classrooms/${course._id}`);
         } else {
@@ -97,16 +101,26 @@ const BrowseClassroom = () => {
     };
 
     const handleConfirmEnroll = async () => {
-        if (!selectedCourse) return;
+        if (!selectedCourse || purchaseLock.current) return;
+        purchaseLock.current = true;
+        setIsPurchasing(true);
         try {
-            const { data } = await API.post(`/classrooms/${selectedCourse._id}/enroll`);
-            toast.success(data.message);
+            if (selectedCourse.isPaid) {
+                setIsDialogOpen(false);
+                if (!await purchaseCourse(selectedCourse._id)) return;
+                toast.success("Payment confirmed. Your course is ready.");
+            } else {
+                const { data } = await API.post(`/classrooms/${selectedCourse._id}/enroll`);
+                toast.success(data.message);
+            }
             setEnrolledIds((prev) => [...prev, selectedCourse._id]);
             setIsDialogOpen(false);
             navigate(`/classrooms/${selectedCourse._id}`);
         } catch (err) {
             notifyError(err)
         } finally {
+            purchaseLock.current = false;
+            setIsPurchasing(false);
             setIsDialogOpen(false);
         }
     };
@@ -115,6 +129,7 @@ const BrowseClassroom = () => {
         <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 p-6 md:p-12 transition-colors duration-500 relative overflow-hidden font-inter">
 
             <div className="max-w-7xl mx-auto space-y-16">
+                {isPurchasing && <p role="status" className="text-center text-primary">Completing checkout. Please keep this page open.</p>}
                 <LunchButton />
 
                 {/* Terminal Header */}
@@ -258,6 +273,7 @@ const BrowseClassroom = () => {
                 <AnimatePresence>
                     {isDialogOpen && (
                         <EnrollSector
+                            isPurchasing={isPurchasing}
                             selectedCourse={selectedCourse}
                             setIsDialogOpen={setIsDialogOpen}
                             onConfirm={handleConfirmEnroll}

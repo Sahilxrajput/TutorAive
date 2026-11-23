@@ -39,9 +39,9 @@ const CourseCard = ({ course, isEnrolled, index, onClick }: Props) => {
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[9px] font-bold font-oswald uppercase tracking-widest">
                                 <ShieldCheck size={10} /> Synchronized
                             </div>
-                        ) : course.paid ? (
+                        ) : course.isPaid ? (
                             <div className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[9px] font-bold font-oswald uppercase tracking-widest">
-                                Premium Sector
+                                ₹{course.price?.toLocaleString("en-IN")}
                             </div>
                         ) : (
                             <div className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[9px] font-bold font-oswald uppercase tracking-widest">
@@ -79,7 +79,7 @@ const CourseCard = ({ course, isEnrolled, index, onClick }: Props) => {
                     {isEnrolled ? (
                         <>ENTER SECTOR <ChevronRight size={14} /></>
                     ) : (
-                        <>INITIALIZE ACCESS <Zap size={14} fill="currentColor" /></>
+                        <>{course.isPaid ? "BUY COURSE" : "ENROLL FREE"} <Zap size={14} fill="currentColor" /></>
                     )}
                 </button>
             </div>

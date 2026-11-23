@@ -1,8 +1,10 @@
 import { Outlet, useMatch } from "react-router-dom";
+import { useState } from "react";
 import ClassroomSideBar from "./ClassroomSideBar";
 import { useFullscreen } from "@/hooks/useFullscreen";
 
 const ClassroomLayout = () => {
+    const [activeTab, setActiveTab] = useState("");
     const { isFullScreen } = useFullscreen();
     const isLiveLecture = useMatch(
         "/classrooms/:classroomId/lecture/live/:lectureId"
@@ -13,7 +15,10 @@ const ClassroomLayout = () => {
             {/* Sidebar */}
             {!isFullScreen && !isLiveLecture && (
                 <aside className="w-64 shrink-0">
-                    <ClassroomSideBar />
+                    <ClassroomSideBar
+                        activeTab={activeTab}
+                        setActiveTab={setActiveTab}
+                    />
                 </aside>
             )}
 

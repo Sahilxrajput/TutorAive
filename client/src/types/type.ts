@@ -57,7 +57,8 @@ export interface IClassroom {
   students: IUser[];
   // assignments?: Types.ObjectId[];
   status: "active" | "archived" | "deleted";
-  paid: boolean;
+  isPaid: boolean;
+  currency?: string;
 }
 
 // export interface IAssignment extends Document {
@@ -142,13 +143,13 @@ export interface INoteContent {
   attrs?: {
     textAlign?: string | null;
     level?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   };
   content?: Array<{
     type?: string;
     text?: string;
-    attrs?: any;
-    [key: string]: any;
+    attrs?: unknown;
+    [key: string]: unknown;
   }>;
 }
 

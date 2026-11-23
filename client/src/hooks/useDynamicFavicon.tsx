@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 export function useDynamicFavicon(theme: string) {
     useEffect(() => {
-        let faviconTag = document.querySelector("link[rel='icon']");
+        let faviconTag = document.querySelector<HTMLLinkElement>("link[rel='icon']");
 
         if (!faviconTag) {
             faviconTag = document.createElement('link');

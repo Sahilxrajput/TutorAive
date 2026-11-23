@@ -30,7 +30,7 @@ const CourseEnrollmentCard = ({ course, isSyncing, onConfirm }: Props) => (
         </div>
         <div className="pt-4 flex flex-col gap-3">
             <button disabled={isSyncing} onClick={onConfirm} className="w-full py-5 rounded-2xl bg-primary text-white font-oswald font-bold uppercase tracking-[0.3em] text-xs shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3">
-                {isSyncing ? <>SYNCHRONIZING... <Zap size={14} className="animate-pulse" /></> : <>{course?.paid ? "PURCHASE ACCESS" : "AUTHORIZE ENROLLMENT"} <Lock size={14} /></>}
+                {isSyncing ? <>SYNCHRONIZING... <Zap size={14} className="animate-pulse" /></> : <>{course?.isPaid ? "PURCHASE ACCESS" : "AUTHORIZE ENROLLMENT"} <Lock size={14} /></>}
             </button>
         </div>
     </div>
